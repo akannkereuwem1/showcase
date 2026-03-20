@@ -1,0 +1,92 @@
+import type { Config } from "jest";
+
+// ESM packages that need to be transformed by ts-jest (pnpm stores them under .pnpm)
+const ESM_PACKAGES = [
+  "react-markdown",
+  "remark-gfm",
+  "remark-parse",
+  "rehype-highlight",
+  "rehype-slug",
+  "rehype-parse",
+  "unified",
+  "bail",
+  "is-plain-obj",
+  "trough",
+  "vfile",
+  "unist-util-visit",
+  "unist-util-is",
+  "hast-util-to-html",
+  "hast-util-raw",
+  "hast-util-from-parse5",
+  "property-information",
+  "space-separated-tokens",
+  "comma-separated-tokens",
+  "web-namespaces",
+  "zwitch",
+  "html-void-elements",
+  "stringify-entities",
+  "character-entities-legacy",
+  "character-entities-html4",
+  "ccount",
+  "mdast-util-to-hast",
+  "mdast-util-from-markdown",
+  "mdast-util-gfm",
+  "micromark",
+  "decode-named-character-reference",
+  "character-entities",
+  "remark-rehype",
+  "rehype-stringify",
+  "hast-util-to-jsx-runtime",
+  "estree-util-is-identifier-name",
+  "hast-util-whitespace",
+  "unist-util-position",
+  "unist-util-stringify-position",
+  "devlop",
+  "trim-lines",
+  "lowlight",
+  "fault",
+  "highlight\\.js",
+  "hast-util-to-string",
+  "hast-util-heading-rank",
+  "github-slugger",
+  "mdast-util-gfm-autolink-literal",
+  "mdast-util-gfm-footnote",
+  "mdast-util-gfm-strikethrough",
+  "mdast-util-gfm-table",
+  "mdast-util-gfm-task-list-item",
+  "micromark-extension-gfm",
+  "unist-util-visit-parents",
+  "unist-util-find-after",
+  "mdast-util-phrasing",
+  "mdast-util-to-string",
+  "mdast-util-definitions",
+  "mdast-util-find-and-replace",
+].join("|");
+
+const config: Config = {
+  preset: "ts-jest",
+  testEnvironment: "jsdom",
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/$1",
+  },
+  testMatch: [
+    "**/__tests__/**/*.test.ts",
+    "**/__tests__/**/*.test.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+  ],
+  testPathIgnorePatterns: ["/node_modules/", "/.next/"],
+  // Works for both flat node_modules and pnpm's .pnpm nested layout.
+  // The regex targets the LAST node_modules/<package> segment in the path.
+  transformIgnorePatterns: [
+    `/node_modules/(?!${ESM_PACKAGES.replace(/\|/g, "|")})`,
+  ],
+  globals: {
+    "ts-jest": {
+      tsconfig: "tsconfig.test.json",
+    },
+  },
+};
+
+export default config;
